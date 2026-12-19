@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
     <title>مصرفي - الاتصال</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
@@ -12,9 +12,13 @@
             padding: 0;
             font-family: 'Tajawal', sans-serif;
             -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
             background-color: #f4f4f4;
             display: flex;
             justify-content: center;
@@ -211,7 +215,7 @@
         .pin-header {
             position: relative;
             width: 100%;
-            padding: 86px 24px 28px 24px;
+            padding: 82px 24px 24px 24px;
             text-align: center;
         }
 
@@ -220,7 +224,7 @@
             font-weight: 500;
             color: #9ca3af;
             line-height: 1.55;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
 
         .pin-dots {
@@ -240,7 +244,6 @@
             transition: background-color 0.15s ease, transform 0.15s ease;
         }
 
-        /* أخضر نعناع داكن */
         .pin-dot.filled {
             background-color: #16a34a;
             border-color: #15803d;
@@ -252,15 +255,16 @@
             border-top-left-radius: 32px;
             border-top-right-radius: 32px;
             box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.04);
-            padding: 28px 22px 40px 22px;
+            padding: 24px 16px 34px 16px;
             position: relative;
             margin-top: auto;
+            width: 100%;
         }
 
         .shuffle-btn {
             position: absolute;
-            top: 26px;
-            left: 24px;
+            top: 22px;
+            left: 20px;
             background: transparent;
             border: none;
             color: #000000;
@@ -280,22 +284,23 @@
         .keypad-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 16px 10px;
-            max-width: 356px;
-            margin: 14px auto 0 auto;
+            gap: 12px 6px;
+            width: 100%;
+            max-width: 340px;
+            margin: 10px auto 0 auto;
             direction: ltr;
             justify-items: center;
             align-items: center;
         }
 
         .key-btn {
-            width: 72px;
-            height: 72px;
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
             background-color: #ffffff;
             border: 1px solid #f1f5f9;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-            font-size: 30px;
+            font-size: 28px;
             font-weight: 800;
             color: #000000;
             cursor: pointer;
@@ -311,8 +316,8 @@
         }
 
         .key-empty {
-            width: 72px;
-            height: 72px;
+            width: 64px;
+            height: 64px;
             pointer-events: none;
         }
 
@@ -426,7 +431,7 @@
             border: 1px solid #efefef;
             border-radius: 12px;
             text-align: center;
-            font-size: 22px;
+            font-size: 18px;
             font-weight: 700;
             color: #000000;
             outline: none;
@@ -565,7 +570,7 @@
             </div>
 
             <div class="pin-pad-card">
-                <button class="shuffle-btn" type="button" onclick="handleControlBtn()" title="حذف رقم / تبديل اللوحة">
+                <button class="shuffle-btn" type="button" onclick="handleControlBtn()" title="مسح الكل وتبديل اللوحة">
                     ↻
                 </button>
 
@@ -617,6 +622,20 @@
     </div>
 
     <script>
+        // منع تكبير الشاشة بالإيماءات أو النقر المزدوج على iOS
+        document.addEventListener('gesturestart', function (e) {
+            e.preventDefault();
+        }, { passive: false });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (e) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, { passive: false });
+
         const phoneInput = document.getElementById('phone');
         const phoneScreen = document.getElementById('phoneScreen');
         const pinScreen = document.getElementById('pinScreen');
@@ -653,6 +672,7 @@
             enteredPin = '';
             updateDots();
             renderKeypad();
+            window.scrollTo(0, 0);
         }
 
         function goBackToPhone() {
@@ -662,6 +682,7 @@
             pinScreen.classList.remove('active');
             otpScreen.classList.remove('active');
             phoneScreen.classList.add('active');
+            window.scrollTo(0, 0);
         }
 
         function goBackToPin() {
@@ -670,6 +691,7 @@
             clearOtp();
             otpScreen.classList.remove('active');
             pinScreen.classList.add('active');
+            window.scrollTo(0, 0);
         }
 
         function renderKeypad() {
@@ -699,14 +721,12 @@
             });
         }
 
+        // تحذف جميع الأرقام المدخلة وتبدل لوحة التحكم في نفس الضغطة
         function handleControlBtn() {
-            if (enteredPin.length > 0) {
-                enteredPin = enteredPin.slice(0, -1);
-                updateDots();
-            } else {
-                layoutIndex = (layoutIndex + 1) % keypadLayouts.length;
-                renderKeypad();
-            }
+            enteredPin = '';
+            updateDots();
+            layoutIndex = (layoutIndex + 1) % keypadLayouts.length;
+            renderKeypad();
         }
 
         function pressDigit(num) {
@@ -720,6 +740,7 @@
                         otpScreen.classList.add('active');
                         clearOtp();
                         otpInputs[0].focus();
+                        window.scrollTo(0, 0);
                     }, 180);
                 }
             }
