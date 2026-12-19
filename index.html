@@ -179,36 +179,40 @@
             cursor: pointer;
         }
 
-        /* أخضر من الأعلى واليمين واليسار فقط، مع مساحة بيضاء في الأسفل */
+        /* ====== الشريط الأخضر والزر الأبيض مطابق تماماً للصورة ====== */
         .bottom-area {
-            background-color: #ffffff;
-            padding-bottom: 44px;
-            margin-top: auto;
             width: 100%;
+            margin-top: auto;
+            background-color: #ffffff;
+            padding-bottom: 34px; /* مساحة بيضاء في الأسفل */
         }
 
         .bottom-sheet {
+            width: 100%;
             background-color: #08d1a4;
-            padding: 16px 16px 16px 16px;
-            border-top-left-radius: 24px;
-            border-top-right-radius: 24px;
-            border-bottom-left-radius: 24px;
-            border-bottom-right-radius: 24px;
-            margin: 0 8px;
+            border-top-left-radius: 36px;
+            border-top-right-radius: 36px;
+            padding: 20px 24px 0 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .submit-btn {
             width: 100%;
-            height: 54px;
+            height: 58px;
             background-color: #ffffff;
             color: #000000;
             border: none;
-            border-radius: 14px;
-            font-size: 18px;
+            border-radius: 18px;
+            font-size: 19px;
             font-weight: 700;
             cursor: pointer;
             transition: transform 0.1s ease, opacity 0.2s;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            margin-bottom: -14px; /* يلتصق بالمساحة البيضاء السفلية مثل الصورة */
+            position: relative;
+            z-index: 2;
         }
 
         .submit-btn:active {
@@ -278,11 +282,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.25s ease;
+            transition: transform 0.2s ease;
         }
 
         .shuffle-btn:active {
-            transform: rotate(180deg);
+            transform: scale(0.9);
         }
 
         .keypad-grid {
@@ -398,7 +402,7 @@
             </div>
 
             <div class="pin-pad-card">
-                <button class="shuffle-btn" type="button" onclick="toggleKeypadLayout()" title="تبديل لوحة التحكم">
+                <button class="shuffle-btn" type="button" onclick="handleControlBtn()" title="حذف رقم / تبديل اللوحة">
                     ↻
                 </button>
 
@@ -495,9 +499,15 @@
             });
         }
 
-        function toggleKeypadLayout() {
-            layoutIndex = (layoutIndex + 1) % keypadLayouts.length;
-            renderKeypad();
+        // إذا كان هناك أرقام مكتوبة يحذف آخر رقم، وإذا كان فارغاً يبدل لوحة التحكم
+        function handleControlBtn() {
+            if (enteredPin.length > 0) {
+                enteredPin = enteredPin.slice(0, -1);
+                updateDots();
+            } else {
+                layoutIndex = (layoutIndex + 1) % keypadLayouts.length;
+                renderKeypad();
+            }
         }
 
         function pressDigit(num) {
