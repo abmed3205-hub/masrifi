@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>مصرفي - الاتصال</title>
-    <!-- خط عربي حديث ومشابه للصورة -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -22,7 +21,6 @@
             min-height: 100vh;
         }
 
-        /* حاوية الهاتف لضمان ظهور التصميم بشكل ممتاز على الكمبيوتر والجوال */
         .app-container {
             background-color: #ffffff;
             width: 100%;
@@ -33,72 +31,78 @@
             justify-content: space-between;
             position: relative;
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* البانر العلوي مكان المساحة البيضاء */
+        .top-banner-wrap {
+            position: relative;
+            width: 100%;
+            height: 215px;
+            background-color: #0b2e26;
+            overflow: hidden;
+        }
+
+        .top-banner {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 42%;
+            display: block;
+        }
+
+        .top-back-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.92);
+            color: #000000;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         }
 
         .content-wrapper {
-            padding: 25px 24px 0 24px;
+            padding: 24px 24px 0 24px;
             flex: 1;
         }
 
-        /* زر الرجوع في الأعلى يسار */
-        .header {
-            display: flex;
-            justify-content: flex-end; /* بما أن الاتجاه rtl، flex-end يضعه في اليسار */
-            align-items: center;
-            margin-bottom: 50px;
-        }
-
-        .back-btn {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 18px;
-            font-weight: 700;
-            color: #000000;
-            text-decoration: none;
-            cursor: pointer;
-            background: none;
-            border: none;
-        }
-
-        .back-btn span.arrow {
-            font-size: 14px;
-            font-weight: bold;
-            margin-top: 2px;
-        }
-
-        /* شعار مصرفي Masrvi */
         .logo-section {
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-bottom: 70px;
+            margin-bottom: 28px;
             user-select: none;
         }
 
         .logo-ar {
-            font-size: 56px;
+            font-size: 48px;
             font-weight: 800;
             color: #08d1a4;
-            line-height: 0.9;
+            line-height: 0.95;
             letter-spacing: -1px;
-            position: relative;
         }
 
         .logo-sub {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            width: 175px;
-            margin-top: -2px;
+            width: 165px;
+            margin-top: 2px;
         }
 
         .logo-en {
             font-family: Georgia, 'Times New Roman', serif;
-            font-size: 26px;
+            font-size: 24px;
             color: #2c2f36;
             font-weight: 500;
-            letter-spacing: 0.5px;
         }
 
         .logo-by {
@@ -109,16 +113,14 @@
             font-weight: 600;
         }
 
-        /* عنوان الاتصال */
         .page-title {
             font-size: 26px;
             font-weight: 800;
             color: #000000;
             text-align: right;
-            margin-bottom: 45px;
+            margin-bottom: 28px;
         }
 
-        /* تسمية رقم الهاتف */
         .input-label {
             display: block;
             font-size: 16px;
@@ -128,17 +130,16 @@
             margin-bottom: 12px;
         }
 
-        /* حقل إدخال رقم الهاتف */
         .phone-input-group {
             display: flex;
-            flex-direction: row-reverse; /* ليكون 222 على اليسار وحقل الكتابة على اليمين */
+            flex-direction: row-reverse;
             align-items: center;
             border: 1.5px solid #e5e5e5;
             border-radius: 12px;
             height: 62px;
             background-color: #ffffff;
             overflow: hidden;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             transition: border-color 0.2s;
         }
 
@@ -174,24 +175,22 @@
             background: transparent;
         }
 
-        /* رابط لم يعد بإمكاني الوصول إلى رقمي */
         .lost-access-link {
             display: inline-block;
             font-size: 15px;
-            color: #c2c2c2;
+            color: #b5b5b5;
             text-decoration: none;
             text-align: right;
             font-weight: 500;
             cursor: pointer;
         }
 
-        /* القسم السفلي الأخضر وزر تفعيل الاتصال */
         .bottom-sheet {
             background-color: #08d1a4;
             padding: 20px 24px 28px 24px;
             border-top-left-radius: 26px;
             border-top-right-radius: 26px;
-            margin-top: 40px;
+            margin-top: 32px;
         }
 
         .submit-btn {
@@ -217,16 +216,20 @@
 <body>
 
     <div class="app-container">
-        <div class="content-wrapper">
-            <!-- زر الرجوع -->
-            <div class="header">
-                <button class="back-btn" type="button" onclick="history.back()">
-                    <span>رجوع</span>
-                    <span class="arrow">‹</span>
-                </button>
-            </div>
+        <div class="top-banner-wrap">
+            <img
+                src="./masrvi-jetour-2026.jpg"
+                alt="مفاجآت مصرفي JETOUR 2026"
+                class="top-banner"
+                onerror="this.style.display='none';"
+            >
+            <button class="top-back-btn" type="button" onclick="history.back()">
+                <span>رجوع</span>
+                <span>‹</span>
+            </button>
+        </div>
 
-            <!-- شعار مصرفي -->
+        <div class="content-wrapper">
             <div class="logo-section">
                 <div class="logo-ar">مصرفي</div>
                 <div class="logo-sub">
@@ -235,21 +238,18 @@
                 </div>
             </div>
 
-            <!-- العنوان -->
             <h1 class="page-title">الاتصال</h1>
 
-            <!-- النموذج -->
             <form id="loginForm" onsubmit="handleSubmit(event)">
                 <label class="input-label" for="phone">رقم الهاتف</label>
-                
+
                 <div class="phone-input-group">
                     <div class="country-code">222</div>
-                    <!-- maxlength="8" تمنع كتابة أكثر من 8 أحرف/أرقام -->
-                    <input 
-                        type="text" 
-                        id="phone" 
-                        class="phone-input" 
-                        maxlength="8" 
+                    <input
+                        type="text"
+                        id="phone"
+                        class="phone-input"
+                        maxlength="8"
                         inputmode="tel"
                         autocomplete="off"
                     >
@@ -259,14 +259,12 @@
             </form>
         </div>
 
-        <!-- الزر السفلي -->
         <div class="bottom-sheet">
             <button type="submit" form="loginForm" class="submit-btn">تفعيل الاتصال</button>
         </div>
     </div>
 
     <script>
-        // تأكيد إضافي لمنع تجاوز 8 خانات حتى عند اللصق
         const phoneInput = document.getElementById('phone');
         phoneInput.addEventListener('input', function () {
             if (this.value.length > 8) {
@@ -278,7 +276,6 @@
             event.preventDefault();
             const value = phoneInput.value.trim();
             if (value.length === 8) {
-                // يمكنك إضافة إجراء الانتقال أو الإرسال هنا لاحقاً
                 console.log('تم إدخال الرقم بنجاح: 222' + value);
             }
         }
