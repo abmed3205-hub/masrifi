@@ -34,7 +34,19 @@
             overflow-x: hidden;
         }
 
-        /* الشعار وزر الرجوع في الأعلى */
+        .screen {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100dvh;
+            width: 100%;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* ====== الواجهة الأولى: الاتصال ====== */
         .top-banner-wrap {
             position: relative;
             width: 100%;
@@ -116,7 +128,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px; /* متطابق مع حجم أرقام الهاتف */
+            font-size: 16px;
             font-weight: 500;
             color: #111111;
             border-right: 1px solid #f0f0f0;
@@ -130,11 +142,11 @@
             border: none;
             outline: none;
             padding: 0 16px;
-            font-size: 16px; /* تصغير حجم الأرقام لتطابق الصورة */
+            font-size: 16px;
             font-weight: 500;
             color: #111111;
             direction: ltr;
-            text-align: left; /* تبدأ الكتابة من اليسار بجانب 222 */
+            text-align: left;
             letter-spacing: 0.5px;
             background: transparent;
         }
@@ -153,14 +165,15 @@
             cursor: pointer;
         }
 
-        /* الشريط السفلي وزر تفعيل الاتصال */
+        /* الشريط السفلي الأبيض وزر تفعيل الاتصال */
         .bottom-sheet {
-            background-color: #08d1a4;
+            background-color: #ffffff;
             padding: 18px 20px 26px 20px;
             border-top-left-radius: 24px;
             border-top-right-radius: 24px;
             margin-top: auto;
             width: 100%;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
         }
 
         .submit-btn {
@@ -168,70 +181,218 @@
             height: 54px;
             background-color: #ffffff;
             color: #000000;
-            border: none;
+            border: 1.5px solid #e5e5e5;
             border-radius: 14px;
             font-size: 18px;
             font-weight: 700;
             cursor: pointer;
-            transition: transform 0.1s ease, opacity 0.2s;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.1s ease, background-color 0.2s;
         }
 
         .submit-btn:active {
             transform: scale(0.98);
-            opacity: 0.92;
+            background-color: #f7f7f7;
+        }
+
+        /* ====== الواجهة الثانية: الرمز السري ====== */
+        .pin-header {
+            position: relative;
+            width: 100%;
+            padding: 74px 24px 28px 24px;
+            text-align: center;
+        }
+
+        .pin-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: #b0b5b9;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .pin-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            direction: ltr;
+        }
+
+        .pin-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #eafaf5;
+            border: 1px solid #d5f2e8;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .pin-dot.filled {
+            background-color: #08d1a4;
+            border-color: #08d1a4;
+            transform: scale(1.1);
+        }
+
+        .pin-pad-card {
+            background-color: #ffffff;
+            border-top-left-radius: 32px;
+            border-top-right-radius: 32px;
+            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.04);
+            padding: 28px 24px 40px 24px;
+            position: relative;
+            margin-top: auto;
+        }
+
+        .shuffle-btn {
+            position: absolute;
+            top: 26px;
+            left: 26px;
+            background: transparent;
+            border: none;
+            color: #000000;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease;
+        }
+
+        .shuffle-btn:active {
+            transform: rotate(180deg);
+        }
+
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px 12px;
+            max-width: 340px;
+            margin: 12px auto 0 auto;
+            direction: ltr;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .key-btn {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: 1px solid #f4f4f4;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            font-size: 26px;
+            font-weight: 700;
+            color: #000000;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.1s ease, transform 0.1s ease;
+        }
+
+        .key-btn:active {
+            background-color: #f0f0f0;
+            transform: scale(0.95);
+        }
+
+        .key-empty {
+            width: 66px;
+            height: 66px;
+            pointer-events: none;
         }
     </style>
 </head>
 <body>
 
     <div class="app-container">
-        <div>
-            <div class="top-banner-wrap">
-                <button class="top-back-btn" type="button" onclick="history.back()">
+
+        <!-- الواجهة الأولى: الاتصال -->
+        <div id="phoneScreen" class="screen active">
+            <div>
+                <div class="top-banner-wrap">
+                    <button class="top-back-btn" type="button" onclick="history.back()">
+                        <span>رجوع</span>
+                        <span>‹</span>
+                    </button>
+                    <img
+                        src="./masrvi-jetour-2026.jpg"
+                        alt="مصرفي Masrvi"
+                        class="top-banner"
+                        onerror="this.style.display='none';"
+                    >
+                </div>
+
+                <div class="content-wrapper">
+                    <h1 class="page-title">الاتصال</h1>
+
+                    <form id="loginForm" onsubmit="handleSubmit(event)">
+                        <label class="input-label" for="phone">رقم الهاتف</label>
+
+                        <div class="phone-input-group">
+                            <div class="country-code">222</div>
+                            <input
+                                type="text"
+                                id="phone"
+                                class="phone-input"
+                                maxlength="8"
+                                inputmode="tel"
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <div class="lost-access-wrap">
+                            <a href="#" class="lost-access-link" onclick="event.preventDefault();">لم يعد بإمكاني الوصول إلى رقمي</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="bottom-sheet">
+                <button type="submit" form="loginForm" class="submit-btn">تفعيل الاتصال</button>
+            </div>
+        </div>
+
+        <!-- الواجهة الثانية: الرمز السري -->
+        <div id="pinScreen" class="screen">
+            <div class="pin-header">
+                <button class="top-back-btn" type="button" onclick="goBackToPhone()">
                     <span>رجوع</span>
                     <span>‹</span>
                 </button>
-                <img
-                    src="./masrvi-jetour-2026.jpg"
-                    alt="مصرفي Masrvi"
-                    class="top-banner"
-                    onerror="this.style.display='none';"
-                >
+
+                <h2 class="pin-title">أدخل رمزك السري لكي<br>تواصل</h2>
+
+                <div class="pin-dots" id="pinDots">
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                </div>
             </div>
 
-            <div class="content-wrapper">
-                <h1 class="page-title">الاتصال</h1>
+            <div class="pin-pad-card">
+                <button class="shuffle-btn" type="button" onclick="shuffleKeypad()" title="تغيير ترتيب الأرقام">
+                    ↻
+                </button>
 
-                <form id="loginForm" onsubmit="handleSubmit(event)">
-                    <label class="input-label" for="phone">رقم الهاتف</label>
-
-                    <div class="phone-input-group">
-                        <div class="country-code">222</div>
-                        <input
-                            type="text"
-                            id="phone"
-                            class="phone-input"
-                            maxlength="8"
-                            inputmode="tel"
-                            autocomplete="off"
-                        >
-                    </div>
-
-                    <div class="lost-access-wrap">
-                        <a href="#" class="lost-access-link" onclick="event.preventDefault();">لم يعد بإمكاني الوصول إلى رقمي</a>
-                    </div>
-                </form>
+                <div class="keypad-grid" id="keypadGrid"></div>
             </div>
         </div>
 
-        <div class="bottom-sheet">
-            <button type="submit" form="loginForm" class="submit-btn">تفعيل الاتصال</button>
-        </div>
     </div>
 
     <script>
         const phoneInput = document.getElementById('phone');
+        const phoneScreen = document.getElementById('phoneScreen');
+        const pinScreen = document.getElementById('pinScreen');
+        const keypadGrid = document.getElementById('keypadGrid');
+        const pinDots = document.querySelectorAll('.pin-dot');
+
+        // الترتيب الأساسي المطابق للصورة
+        let currentNumbers = [5, 1, 4, 8, 9, 2, 3, 0, 7, 6];
+        let enteredPin = '';
+
         phoneInput.addEventListener('input', function () {
             if (this.value.length > 8) {
                 this.value = this.value.slice(0, 8);
@@ -240,11 +401,76 @@
 
         function handleSubmit(event) {
             event.preventDefault();
-            const value = phoneInput.value.trim();
-            if (value.length === 8) {
-                console.log('تم إدخال الرقم بنجاح: 222' + value);
+            phoneScreen.classList.remove('active');
+            pinScreen.classList.add('active');
+            enteredPin = '';
+            updateDots();
+            renderKeypad();
+        }
+
+        function goBackToPhone() {
+            enteredPin = '';
+            updateDots();
+            pinScreen.classList.remove('active');
+            phoneScreen.classList.add('active');
+        }
+
+        function renderKeypad() {
+            keypadGrid.innerHTML = '';
+
+            // تخطيط الشبكة (4 أعمدة × 4 صفوف) لمطابقة مواضع الأرقام في الصورة
+            const slots = [
+                null, currentNumbers[0], currentNumbers[1], currentNumbers[2],
+                null, currentNumbers[3], null, currentNumbers[4],
+                currentNumbers[5], null, null, currentNumbers[6],
+                null, currentNumbers[7], currentNumbers[8], currentNumbers[9]
+            ];
+
+            slots.forEach(num => {
+                if (num === null) {
+                    const emptyDiv = document.createElement('div');
+                    emptyDiv.className = 'key-empty';
+                    keypadGrid.appendChild(emptyDiv);
+                } else {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'key-btn';
+                    btn.textContent = num;
+                    btn.onclick = () => pressDigit(num);
+                    keypadGrid.appendChild(btn);
+                }
+            });
+        }
+
+        function shuffleKeypad() {
+            for (let i = currentNumbers.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentNumbers[i], currentNumbers[j]] = [currentNumbers[j], currentNumbers[i]];
+            }
+            renderKeypad();
+        }
+
+        function pressDigit(num) {
+            if (enteredPin.length < 4) {
+                enteredPin += String(num);
+                updateDots();
+                if (enteredPin.length === 4) {
+                    console.log('تم إدخال الرمز التجريبي (4 أرقام)');
+                }
             }
         }
+
+        function updateDots() {
+            pinDots.forEach((dot, idx) => {
+                if (idx < enteredPin.length) {
+                    dot.classList.add('filled');
+                } else {
+                    dot.classList.remove('filled');
+                }
+            });
+        }
+
+        renderKeypad();
     </script>
 
 </body>
