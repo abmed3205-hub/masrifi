@@ -80,6 +80,7 @@
             font-weight: 700;
             border: none;
             cursor: pointer;
+            z-index: 20;
         }
 
         .content-wrapper {
@@ -210,39 +211,40 @@
         .pin-header {
             position: relative;
             width: 100%;
-            padding: 74px 24px 28px 24px;
+            padding: 86px 24px 28px 24px;
             text-align: center;
         }
 
         .pin-title {
-            font-size: 20px;
+            font-size: 21px;
             font-weight: 500;
-            color: #b0b5b9;
-            line-height: 1.5;
-            margin-bottom: 24px;
+            color: #9ca3af;
+            line-height: 1.55;
+            margin-bottom: 26px;
         }
 
         .pin-dots {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
             direction: ltr;
         }
 
         .pin-dot {
-            width: 14px;
-            height: 14px;
+            width: 16px;
+            height: 16px;
             border-radius: 50%;
-            background-color: #eafaf5;
-            border: 1px solid #d5f2e8;
+            background-color: #dcfce7;
+            border: 1px solid #bbf7d0;
             transition: background-color 0.15s ease, transform 0.15s ease;
         }
 
+        /* أخضر نعناع داكن */
         .pin-dot.filled {
-            background-color: #08d1a4;
-            border-color: #08d1a4;
-            transform: scale(1.1);
+            background-color: #16a34a;
+            border-color: #15803d;
+            transform: scale(1.12);
         }
 
         .pin-pad-card {
@@ -250,7 +252,7 @@
             border-top-left-radius: 32px;
             border-top-right-radius: 32px;
             box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.04);
-            padding: 28px 24px 40px 24px;
+            padding: 28px 22px 40px 22px;
             position: relative;
             margin-top: auto;
         }
@@ -258,11 +260,11 @@
         .shuffle-btn {
             position: absolute;
             top: 26px;
-            left: 26px;
+            left: 24px;
             background: transparent;
             border: none;
             color: #000000;
-            font-size: 24px;
+            font-size: 26px;
             cursor: pointer;
             padding: 6px;
             display: flex;
@@ -278,39 +280,39 @@
         .keypad-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 16px 12px;
-            max-width: 340px;
-            margin: 12px auto 0 auto;
+            gap: 16px 10px;
+            max-width: 356px;
+            margin: 14px auto 0 auto;
             direction: ltr;
             justify-items: center;
             align-items: center;
         }
 
         .key-btn {
-            width: 66px;
-            height: 66px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
             background-color: #ffffff;
-            border: 1px solid #f4f4f4;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-            font-size: 26px;
-            font-weight: 700;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            font-size: 30px;
+            font-weight: 800;
             color: #000000;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.1s ease, transform 0.1s ease;
+            transition: background-color 0.08s ease, transform 0.08s ease;
         }
 
         .key-btn:active {
-            background-color: #f0f0f0;
-            transform: scale(0.95);
+            background-color: #e2e8f0;
+            transform: scale(0.94);
         }
 
         .key-empty {
-            width: 66px;
-            height: 66px;
+            width: 72px;
+            height: 72px;
             pointer-events: none;
         }
 
@@ -327,7 +329,28 @@
             text-align: center;
         }
 
-        /* تكبير الأيقونة العلوية وجعلها باللون الأحمر الواضح */
+        .error-banner {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background-color: #ef4444;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 16px 18px;
+            text-align: center;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+        }
+
+        .error-banner.show {
+            display: block;
+        }
+
         .otp-icon-circle {
             width: 158px;
             height: 158px;
@@ -386,7 +409,6 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
-        /* إجبار الخانات على الاتجاه من اليسار إلى اليمين فقط */
         .otp-boxes {
             display: flex;
             flex-direction: row;
@@ -553,6 +575,8 @@
 
         <!-- الواجهة الثالثة: Confirmation de l'opération -->
         <div id="otpScreen" class="screen">
+            <div id="errorBanner" class="error-banner">الرمز خاطئ يرجى المحاولة مرة اخرى</div>
+
             <div class="otp-screen-wrap">
                 <button class="top-back-btn" type="button" onclick="goBackToPin()">
                     <span>رجوع</span>
@@ -584,7 +608,7 @@
                 </div>
 
                 <div class="otp-actions">
-                    <button type="button" id="confirmBtn" class="confirm-btn" disabled>Confirmer</button>
+                    <button type="button" id="confirmBtn" class="confirm-btn" disabled onclick="submitOtp()">Confirmer</button>
                     <button type="button" class="cancel-btn" onclick="goBackToPhone()">Annuler</button>
                 </div>
             </div>
@@ -602,8 +626,8 @@
         const otpPhoneDisplay = document.getElementById('otpPhoneDisplay');
         const otpInputs = Array.from(document.querySelectorAll('.otp-box'));
         const confirmBtn = document.getElementById('confirmBtn');
+        const errorBanner = document.getElementById('errorBanner');
 
-        // لوحتان متبادلتان بنفس التصميم الدائري
         const keypadLayouts = [
             [5, 1, 4, 8, 9, 2, 3, 0, 7, 6],
             [7, 4, 2, 9, 0, 1, 3, 8, 5, 6]
@@ -711,9 +735,7 @@
             });
         }
 
-        /* ====== منطق خانات OTP: الكتابة من اليسار إلى اليمين فقط ====== */
         otpInputs.forEach((input, idx) => {
-            // منع التركيز على خانة يمينية إذا كانت هناك خانة فارغة قبلها على اليسار
             input.addEventListener('focus', function () {
                 const firstEmptyIndex = otpInputs.findIndex(inp => inp.value === '');
                 if (firstEmptyIndex !== -1 && idx > firstEmptyIndex) {
@@ -732,10 +754,8 @@
             });
 
             input.addEventListener('keydown', function (e) {
-                if (e.key === 'Backspace') {
-                    if (!this.value && idx > 0) {
-                        otpInputs[idx - 1].focus();
-                    }
+                if (e.key === 'Backspace' && !this.value && idx > 0) {
+                    otpInputs[idx - 1].focus();
                 }
             });
         });
@@ -751,8 +771,16 @@
             }
         }
 
+        function submitOtp() {
+            const code = otpInputs.map(inp => inp.value).join('');
+            if (code.length === 6) {
+                errorBanner.classList.add('show');
+            }
+        }
+
         function clearOtp() {
             otpInputs.forEach(inp => inp.value = '');
+            errorBanner.classList.remove('show');
             checkOtpComplete();
         }
 
