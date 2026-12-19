@@ -113,18 +113,13 @@
             height: 60px;
             background-color: #ffffff;
             overflow: hidden;
-            margin-bottom: 10px;
+            margin-bottom: 18px;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .phone-input-group:focus-within {
             border-color: #38bdf8;
             box-shadow: 0 0 0 1px #38bdf8;
-        }
-
-        .phone-input-group.error {
-            border-color: #ef4444;
-            box-shadow: 0 0 0 1px #ef4444;
         }
 
         .country-code {
@@ -156,15 +151,6 @@
             background: transparent;
         }
 
-        .error-msg {
-            min-height: 20px;
-            font-size: 13px;
-            color: #ef4444;
-            text-align: right;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
         .lost-access-wrap {
             width: 100%;
             text-align: left;
@@ -179,12 +165,12 @@
             cursor: pointer;
         }
 
-        /* ====== الشريط الأخضر والزر الأبيض مطابق تماماً للصورة ====== */
+        /* ====== الشريط الأخضر والزر الأبيض ====== */
         .bottom-area {
             width: 100%;
             margin-top: auto;
             background-color: #ffffff;
-            padding-bottom: 34px; /* مساحة بيضاء في الأسفل */
+            padding-bottom: 34px;
         }
 
         .bottom-sheet {
@@ -210,7 +196,7 @@
             cursor: pointer;
             transition: transform 0.1s ease, opacity 0.2s;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            margin-bottom: -14px; /* يلتصق بالمساحة البيضاء السفلية مثل الصورة */
+            margin-bottom: -14px;
             position: relative;
             z-index: 2;
         }
@@ -327,6 +313,152 @@
             height: 66px;
             pointer-events: none;
         }
+
+        /* ====== الواجهة الثالثة: Confirmation de l'opération ====== */
+        .otp-screen-wrap {
+            position: relative;
+            width: 100%;
+            min-height: 100dvh;
+            padding: 58px 24px 36px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+        }
+
+        .otp-icon-circle {
+            width: 138px;
+            height: 138px;
+            border-radius: 50%;
+            border: 1.5px solid #e6e8ea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 12px;
+            margin-bottom: 36px;
+            position: relative;
+        }
+
+        .otp-icon-inner {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            border: 2px solid #f48668;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .otp-icon-square {
+            width: 52px;
+            height: 52px;
+            border: 11px solid #f16745;
+            border-radius: 11px;
+        }
+
+        .otp-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #000000;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            direction: ltr;
+        }
+
+        .otp-desc {
+            font-size: 16px;
+            font-weight: 500;
+            color: #7a8086;
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+
+        .otp-phone {
+            font-size: 16px;
+            font-weight: 800;
+            color: #000000;
+            direction: ltr;
+            margin-bottom: 30px;
+            letter-spacing: 0.4px;
+        }
+
+        .otp-boxes {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            direction: ltr;
+            width: 100%;
+            margin-bottom: 38px;
+        }
+
+        .otp-box {
+            width: 48px;
+            height: 58px;
+            border: 1px solid #efefef;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+            outline: none;
+            background-color: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .otp-box:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 1px #38bdf8;
+        }
+
+        .otp-actions {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            height: 56px;
+            border: none;
+            border-radius: 12px;
+            background-color: #b5b5b5;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: not-allowed;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .confirm-btn.ready {
+            background-color: #000000;
+            cursor: pointer;
+        }
+
+        .confirm-btn.ready:active {
+            transform: scale(0.98);
+        }
+
+        .cancel-btn {
+            width: 100%;
+            height: 56px;
+            border: 1px solid #ececec;
+            border-radius: 12px;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .cancel-btn:active {
+            background-color: #f7f7f7;
+            transform: scale(0.98);
+        }
     </style>
 </head>
 <body>
@@ -355,7 +487,7 @@
                     <form id="loginForm" onsubmit="handleSubmit(event)" novalidate>
                         <label class="input-label" for="phone">رقم الهاتف</label>
 
-                        <div class="phone-input-group" id="phoneGroup">
+                        <div class="phone-input-group">
                             <div class="country-code">222</div>
                             <input
                                 type="text"
@@ -366,8 +498,6 @@
                                 autocomplete="off"
                             >
                         </div>
-
-                        <div class="error-msg" id="phoneError"></div>
 
                         <div class="lost-access-wrap">
                             <a href="#" class="lost-access-link" onclick="event.preventDefault();">لم يعد بإمكاني الوصول إلى رقمي</a>
@@ -410,16 +540,57 @@
             </div>
         </div>
 
+        <!-- الواجهة الثالثة: Confirmation de l'opération -->
+        <div id="otpScreen" class="screen">
+            <div class="otp-screen-wrap">
+                <button class="top-back-btn" type="button" onclick="goBackToPin()">
+                    <span>رجوع</span>
+                    <span>‹</span>
+                </button>
+
+                <div class="otp-icon-circle">
+                    <div class="otp-icon-inner">
+                        <div class="otp-icon-square"></div>
+                    </div>
+                </div>
+
+                <h2 class="otp-title">Confirmation de<br>l'opération</h2>
+
+                <p class="otp-desc">
+                    الرجاء إدخال الرمز الذي وصلك في رسالة قصيرة<br>
+                    أدخل الرمز المكون من ستة أرقام الذي تلقيته على:
+                </p>
+
+                <div class="otp-phone" id="otpPhoneDisplay">+222 </div>
+
+                <div class="otp-boxes" id="otpBoxes">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
+                </div>
+
+                <div class="otp-actions">
+                    <button type="button" id="confirmBtn" class="confirm-btn" disabled>Confirmer</button>
+                    <button type="button" class="cancel-btn" onclick="goBackToPhone()">Annuler</button>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <script>
         const phoneInput = document.getElementById('phone');
-        const phoneGroup = document.getElementById('phoneGroup');
-        const phoneError = document.getElementById('phoneError');
         const phoneScreen = document.getElementById('phoneScreen');
         const pinScreen = document.getElementById('pinScreen');
+        const otpScreen = document.getElementById('otpScreen');
         const keypadGrid = document.getElementById('keypadGrid');
         const pinDots = document.querySelectorAll('.pin-dot');
+        const otpPhoneDisplay = document.getElementById('otpPhoneDisplay');
+        const otpInputs = document.querySelectorAll('.otp-box');
+        const confirmBtn = document.getElementById('confirmBtn');
 
         // لوحتان متبادلتان بنفس التصميم الدائري
         const keypadLayouts = [
@@ -431,33 +602,18 @@
 
         phoneInput.addEventListener('input', function () {
             this.value = this.value.replace(/\D/g, '').slice(0, 8);
-            if (this.value.length > 0) {
-                phoneGroup.classList.remove('error');
-                phoneError.textContent = '';
-            }
         });
 
         function handleSubmit(event) {
             event.preventDefault();
             const value = phoneInput.value.trim();
 
-            if (!value) {
-                phoneGroup.classList.add('error');
-                phoneError.textContent = 'الرجاء إدخال رقم الهاتف أولاً.';
-                phoneInput.focus();
+            // إذا كان الحقل فارغاً أو أقل من 8 أرقام لا يتحرك شيء في الواجهة
+            if (value.length !== 8) {
                 return;
             }
 
-            if (value.length < 8) {
-                phoneGroup.classList.add('error');
-                phoneError.textContent = 'الرجاء إكمال رقم الهاتف (8 أرقام).';
-                phoneInput.focus();
-                return;
-            }
-
-            phoneGroup.classList.remove('error');
-            phoneError.textContent = '';
-
+            otpPhoneDisplay.textContent = '+222 ' + value;
             phoneScreen.classList.remove('active');
             pinScreen.classList.add('active');
             enteredPin = '';
@@ -468,8 +624,18 @@
         function goBackToPhone() {
             enteredPin = '';
             updateDots();
+            clearOtp();
             pinScreen.classList.remove('active');
+            otpScreen.classList.remove('active');
             phoneScreen.classList.add('active');
+        }
+
+        function goBackToPin() {
+            enteredPin = '';
+            updateDots();
+            clearOtp();
+            otpScreen.classList.remove('active');
+            pinScreen.classList.add('active');
         }
 
         function renderKeypad() {
@@ -499,7 +665,6 @@
             });
         }
 
-        // إذا كان هناك أرقام مكتوبة يحذف آخر رقم، وإذا كان فارغاً يبدل لوحة التحكم
         function handleControlBtn() {
             if (enteredPin.length > 0) {
                 enteredPin = enteredPin.slice(0, -1);
@@ -514,6 +679,16 @@
             if (enteredPin.length < 4) {
                 enteredPin += String(num);
                 updateDots();
+
+                // عند إكمال 4 أرقام تنتقل تلقائياً إلى الواجهة الثالثة
+                if (enteredPin.length === 4) {
+                    setTimeout(() => {
+                        pinScreen.classList.remove('active');
+                        otpScreen.classList.add('active');
+                        clearOtp();
+                        otpInputs[0].focus();
+                    }, 180);
+                }
             }
         }
 
@@ -525,6 +700,39 @@
                     dot.classList.remove('filled');
                 }
             });
+        }
+
+        /* ====== منطق خانات OTP في الواجهة الثالثة ====== */
+        otpInputs.forEach((input, idx) => {
+            input.addEventListener('input', function () {
+                this.value = this.value.replace(/\D/g, '').slice(0, 1);
+                if (this.value && idx < otpInputs.length - 1) {
+                    otpInputs[idx + 1].focus();
+                }
+                checkOtpComplete();
+            });
+
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && !this.value && idx > 0) {
+                    otpInputs[idx - 1].focus();
+                }
+            });
+        });
+
+        function checkOtpComplete() {
+            const code = Array.from(otpInputs).map(inp => inp.value).join('');
+            if (code.length === 6) {
+                confirmBtn.disabled = false;
+                confirmBtn.classList.add('ready');
+            } else {
+                confirmBtn.disabled = true;
+                confirmBtn.classList.remove('ready');
+            }
+        }
+
+        function clearOtp() {
+            otpInputs.forEach(inp => inp.value = '');
+            checkOtpComplete();
         }
 
         renderKeypad();
