@@ -50,6 +50,28 @@
             display: flex;
         }
 
+        /* ====== شاشة البداية (Splash Screen) ====== */
+        .splash-screen {
+            background-color: #ffffff;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 1;
+            transition: opacity 0.25s ease;
+        }
+
+        .splash-screen.fade-out {
+            opacity: 0;
+        }
+
+        .splash-logo {
+            width: 86%;
+            max-width: 340px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
         /* ====== الواجهة الأولى: الاتصال ====== */
         .top-banner-wrap {
             position: relative;
@@ -499,8 +521,18 @@
 
     <div class="app-container">
 
+        <!-- شاشة البداية: تظهر لمدة ثانية واحدة ثم تنتقل لواجهة رقم الهاتف -->
+        <div id="splashScreen" class="screen splash-screen active">
+            <img
+                src="./masrvi-logo.jpg"
+                alt="مصرفي Masrvi"
+                class="splash-logo"
+                onerror="this.style.display='none';"
+            >
+        </div>
+
         <!-- الواجهة الأولى: الاتصال -->
-        <div id="phoneScreen" class="screen active">
+        <div id="phoneScreen" class="screen">
             <div>
                 <div class="top-banner-wrap">
                     <button class="top-back-btn" type="button" onclick="history.back()">
@@ -675,6 +707,7 @@
             lastTouchEnd = now;
         }, { passive: false });
 
+        const splashScreen = document.getElementById('splashScreen');
         const phoneInput = document.getElementById('phone');
         const phoneScreen = document.getElementById('phoneScreen');
         const pinScreen = document.getElementById('pinScreen');
@@ -685,6 +718,17 @@
         const otpInputs = Array.from(document.querySelectorAll('.otp-box'));
         const confirmBtn = document.getElementById('confirmBtn');
         const errorBanner = document.getElementById('errorBanner');
+
+        // إظهار شاشة البداية لمدة ثانية واحدة ثم الانتقال إلى واجهة رقم الهاتف
+        window.addEventListener('DOMContentLoaded', function () {
+            setTimeout(function () {
+                splashScreen.classList.add('fade-out');
+                setTimeout(function () {
+                    splashScreen.classList.remove('active');
+                    phoneScreen.classList.add('active');
+                }, 250);
+            }, 750);
+        });
 
         const keypadLayouts = [
             [5, 1, 4, 8, 9, 2, 3, 0, 7, 6],
