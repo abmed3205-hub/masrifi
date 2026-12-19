@@ -109,22 +109,22 @@
             margin-bottom: 12px;
         }
 
+        /* حقل بسيط بدون ظلال أو بروز زائد */
         .phone-input-group {
             display: flex;
             flex-direction: row-reverse;
             align-items: center;
-            border: 1.5px solid #e5e5e5;
+            border: 1px solid #e5e5e5;
             border-radius: 12px;
             height: 60px;
             background-color: #ffffff;
             overflow: hidden;
             margin-bottom: 18px;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: border-color 0.2s;
         }
 
         .phone-input-group:focus-within {
             border-color: #38bdf8;
-            box-shadow: 0 0 0 1px #38bdf8;
         }
 
         .country-code {
@@ -170,20 +170,20 @@
             cursor: pointer;
         }
 
-        /* ====== الشريط الأخضر والزر الأبيض ====== */
+        /* ====== مطابقة أسفل الواجهة الأولى مع الصورة المعلّم عليها بصح ====== */
         .bottom-area {
             width: 100%;
             margin-top: auto;
             background-color: #ffffff;
-            padding-bottom: 34px;
+            padding-bottom: 24px;
         }
 
         .bottom-sheet {
             width: 100%;
             background-color: #08d1a4;
-            border-top-left-radius: 36px;
-            border-top-right-radius: 36px;
-            padding: 20px 24px 0 24px;
+            border-top-left-radius: 34px;
+            border-top-right-radius: 34px;
+            padding: 18px 18px 18px 18px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -195,15 +195,11 @@
             background-color: #ffffff;
             color: #000000;
             border: none;
-            border-radius: 18px;
+            border-radius: 16px;
             font-size: 19px;
             font-weight: 700;
             cursor: pointer;
             transition: transform 0.1s ease, opacity 0.2s;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            margin-bottom: -14px;
-            position: relative;
-            z-index: 2;
         }
 
         .submit-btn:active {
@@ -211,7 +207,7 @@
             opacity: 0.94;
         }
 
-        /* ====== الواجهة الثانية: الرمز السري ====== */
+        /* ====== الواجهة الثانية: الرمز السري (خطوط أخف وأقل حدة) ====== */
         .pin-header {
             position: relative;
             width: 100%;
@@ -220,8 +216,8 @@
         }
 
         .pin-title {
-            font-size: 21px;
-            font-weight: 500;
+            font-size: 20px;
+            font-weight: 400;
             color: #9ca3af;
             line-height: 1.55;
             margin-bottom: 24px;
@@ -247,14 +243,14 @@
         .pin-dot.filled {
             background-color: #16a34a;
             border-color: #15803d;
-            transform: scale(1.12);
+            transform: scale(1.1);
         }
 
         .pin-pad-card {
             background-color: #ffffff;
             border-top-left-radius: 32px;
             border-top-right-radius: 32px;
-            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.02);
             padding: 24px 16px 34px 16px;
             position: relative;
             margin-top: auto;
@@ -267,8 +263,8 @@
             left: 20px;
             background: transparent;
             border: none;
-            color: #000000;
-            font-size: 26px;
+            color: #374151;
+            font-size: 24px;
             cursor: pointer;
             padding: 6px;
             display: flex;
@@ -298,11 +294,10 @@
             height: 64px;
             border-radius: 50%;
             background-color: #ffffff;
-            border: 1px solid #f1f5f9;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-            font-size: 28px;
-            font-weight: 800;
-            color: #000000;
+            border: 1px solid #f5f5f5;
+            font-size: 26px;
+            font-weight: 500;
+            color: #1f2937;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -311,8 +306,8 @@
         }
 
         .key-btn:active {
-            background-color: #e2e8f0;
-            transform: scale(0.94);
+            background-color: #f3f4f6;
+            transform: scale(0.95);
         }
 
         .key-empty {
@@ -438,12 +433,11 @@
             background-color: #ffffff;
             direction: ltr;
             unicode-bidi: plaintext;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.2s ease;
         }
 
         .otp-box:focus {
             border-color: #38bdf8;
-            box-shadow: 0 0 0 1px #38bdf8;
         }
 
         .otp-actions {
@@ -622,7 +616,6 @@
     </div>
 
     <script>
-        // منع تكبير الشاشة بالإيماءات أو النقر المزدوج على iOS
         document.addEventListener('gesturestart', function (e) {
             e.preventDefault();
         }, { passive: false });
@@ -721,7 +714,6 @@
             });
         }
 
-        // تحذف جميع الأرقام المدخلة وتبدل لوحة التحكم في نفس الضغطة
         function handleControlBtn() {
             enteredPin = '';
             updateDots();
