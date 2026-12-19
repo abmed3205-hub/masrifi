@@ -105,7 +105,6 @@
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        /* تم تغيير لون إطار الحقل عند التركيز إلى الأزرق السماوي */
         .phone-input-group:focus-within {
             border-color: #38bdf8;
             box-shadow: 0 0 0 1px #38bdf8;
@@ -117,8 +116,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
-            font-weight: 600;
+            font-size: 16px; /* متطابق مع حجم أرقام الهاتف */
+            font-weight: 500;
             color: #111111;
             border-right: 1px solid #f0f0f0;
             direction: ltr;
@@ -130,12 +129,13 @@
             height: 100%;
             border: none;
             outline: none;
-            padding: 0 18px;
-            font-size: 19px;
-            font-weight: 600;
+            padding: 0 16px;
+            font-size: 16px; /* تصغير حجم الأرقام لتطابق الصورة */
+            font-weight: 500;
             color: #111111;
             direction: ltr;
-            text-align: right;
+            text-align: left; /* تبدأ الكتابة من اليسار بجانب 222 */
+            letter-spacing: 0.5px;
             background: transparent;
         }
 
