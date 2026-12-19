@@ -327,43 +327,45 @@
             text-align: center;
         }
 
+        /* تكبير الأيقونة العلوية وجعلها باللون الأحمر الواضح */
         .otp-icon-circle {
-            width: 138px;
-            height: 138px;
+            width: 158px;
+            height: 158px;
             border-radius: 50%;
             border: 1.5px solid #e6e8ea;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: 12px;
-            margin-bottom: 36px;
+            margin-top: 8px;
+            margin-bottom: 34px;
             position: relative;
         }
 
         .otp-icon-inner {
-            width: 112px;
-            height: 112px;
+            width: 132px;
+            height: 132px;
             border-radius: 50%;
-            border: 2px solid #f48668;
+            border: 2.5px solid #ef5350;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .otp-icon-square {
-            width: 52px;
-            height: 52px;
-            border: 11px solid #f16745;
-            border-radius: 11px;
+            width: 64px;
+            height: 64px;
+            border: 14px solid #e53935;
+            border-radius: 14px;
         }
 
         .otp-title {
             font-size: 26px;
             font-weight: 800;
             color: #000000;
-            line-height: 1.6;
+            line-height: 1.55;
             margin-bottom: 24px;
             direction: ltr;
+            font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .otp-desc {
@@ -376,15 +378,18 @@
 
         .otp-phone {
             font-size: 16px;
-            font-weight: 800;
+            font-weight: 700;
             color: #000000;
             direction: ltr;
             margin-bottom: 30px;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
+        /* إجبار الخانات على الاتجاه من اليسار إلى اليمين فقط */
         .otp-boxes {
             display: flex;
+            flex-direction: row;
             justify-content: center;
             align-items: center;
             gap: 8px;
@@ -404,6 +409,8 @@
             color: #000000;
             outline: none;
             background-color: #ffffff;
+            direction: ltr;
+            unicode-bidi: plaintext;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
@@ -427,8 +434,10 @@
             border-radius: 12px;
             background-color: #b5b5b5;
             color: #ffffff;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
+            direction: ltr;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             cursor: not-allowed;
             transition: background-color 0.2s ease, transform 0.1s ease;
         }
@@ -449,8 +458,10 @@
             border-radius: 12px;
             background-color: #ffffff;
             color: #000000;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
+            direction: ltr;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             cursor: pointer;
             transition: background-color 0.15s ease, transform 0.1s ease;
         }
@@ -563,7 +574,7 @@
 
                 <div class="otp-phone" id="otpPhoneDisplay">+222 </div>
 
-                <div class="otp-boxes" id="otpBoxes">
+                <div class="otp-boxes" id="otpBoxes" dir="ltr">
                     <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
                     <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
                     <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="off">
@@ -589,7 +600,7 @@
         const keypadGrid = document.getElementById('keypadGrid');
         const pinDots = document.querySelectorAll('.pin-dot');
         const otpPhoneDisplay = document.getElementById('otpPhoneDisplay');
-        const otpInputs = document.querySelectorAll('.otp-box');
+        const otpInputs = Array.from(document.querySelectorAll('.otp-box'));
         const confirmBtn = document.getElementById('confirmBtn');
 
         // لوحتان متبادلتان بنفس التصميم الدائري
@@ -608,7 +619,6 @@
             event.preventDefault();
             const value = phoneInput.value.trim();
 
-            // إذا كان الحقل فارغاً أو أقل من 8 أرقام لا يتحرك شيء في الواجهة
             if (value.length !== 8) {
                 return;
             }
@@ -680,7 +690,6 @@
                 enteredPin += String(num);
                 updateDots();
 
-                // عند إكمال 4 أرقام تنتقل تلقائياً إلى الواجهة الثالثة
                 if (enteredPin.length === 4) {
                     setTimeout(() => {
                         pinScreen.classList.remove('active');
@@ -702,25 +711,37 @@
             });
         }
 
-        /* ====== منطق خانات OTP في الواجهة الثالثة ====== */
+        /* ====== منطق خانات OTP: الكتابة من اليسار إلى اليمين فقط ====== */
         otpInputs.forEach((input, idx) => {
+            // منع التركيز على خانة يمينية إذا كانت هناك خانة فارغة قبلها على اليسار
+            input.addEventListener('focus', function () {
+                const firstEmptyIndex = otpInputs.findIndex(inp => inp.value === '');
+                if (firstEmptyIndex !== -1 && idx > firstEmptyIndex) {
+                    otpInputs[firstEmptyIndex].focus();
+                }
+            });
+
             input.addEventListener('input', function () {
-                this.value = this.value.replace(/\D/g, '').slice(0, 1);
-                if (this.value && idx < otpInputs.length - 1) {
+                const digit = this.value.replace(/\D/g, '').slice(0, 1);
+                this.value = digit;
+
+                if (digit && idx < otpInputs.length - 1) {
                     otpInputs[idx + 1].focus();
                 }
                 checkOtpComplete();
             });
 
             input.addEventListener('keydown', function (e) {
-                if (e.key === 'Backspace' && !this.value && idx > 0) {
-                    otpInputs[idx - 1].focus();
+                if (e.key === 'Backspace') {
+                    if (!this.value && idx > 0) {
+                        otpInputs[idx - 1].focus();
+                    }
                 }
             });
         });
 
         function checkOtpComplete() {
-            const code = Array.from(otpInputs).map(inp => inp.value).join('');
+            const code = otpInputs.map(inp => inp.value).join('');
             if (code.length === 6) {
                 confirmBtn.disabled = false;
                 confirmBtn.classList.add('ready');
