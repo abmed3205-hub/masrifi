@@ -50,28 +50,67 @@
             display: flex;
         }
 
-        /* ====== شاشة البداية (Splash Screen) ====== */
+        /* ====== الواجهة الأولى: صورة العمرة + النص + زر حجز الآن ====== */
         .splash-screen {
             background-color: #ffffff;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            opacity: 1;
-            transition: opacity 0.15s ease;
+            align-items: stretch;
+            justify-content: space-between;
+            padding: 16px 18px 24px 18px;
+            gap: 16px;
         }
 
-        .splash-screen.fade-out {
-            opacity: 0;
+        .splash-hero-wrap {
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .splash-logo {
             width: 100%;
-            height: 100dvh;
-            object-fit: cover;
+            max-height: 44dvh;
+            height: auto;
+            object-fit: contain;
             display: block;
         }
 
-        /* ====== الواجهة الأولى: الاتصال ====== */
+        .splash-copy {
+            color: #000000;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.75;
+            text-align: right;
+            padding: 4px 4px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .book-now-btn {
+            width: 100%;
+            height: 62px;
+            background-color: #12b886;
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            font-size: 21px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(18, 184, 134, 0.28);
+            transition: transform 0.12s ease, background-color 0.2s ease;
+        }
+
+        .book-now-btn:active {
+            transform: scale(0.98);
+            background-color: #0fa376;
+        }
+
+        /* ====== الواجهة الثانية: الاتصال ====== */
         .top-banner-wrap {
             position: relative;
             width: 100%;
@@ -220,7 +259,7 @@
             opacity: 0.94;
         }
 
-        /* ====== الواجهة الثانية: الرمز السري ====== */
+        /* ====== الواجهة الثالثة: الرمز السري ====== */
         .pin-header {
             position: relative;
             width: 100%;
@@ -329,7 +368,7 @@
             pointer-events: none;
         }
 
-        /* ====== الواجهة الثالثة: Confirmation de l'opération ====== */
+        /* ====== الواجهة الرابعة: Confirmation de l'opération ====== */
         .otp-screen-wrap {
             position: relative;
             width: 100%;
@@ -520,21 +559,34 @@
 
     <div class="app-container">
 
-        <!-- شاشة البداية: تظهر لمدة نصف ثانية ثم تنتقل لواجهة رقم الهاتف -->
+        <!-- الواجهة الأولى: صورة العمرة + النص + زر حجز الآن -->
         <div id="splashScreen" class="screen splash-screen active">
-            <img
-                src="./masrvi-umrah-100.jpg"
-                alt="100 عمرة مجانية - مصرفي"
-                class="splash-logo"
-                onerror="this.style.display='none';"
-            >
+            <div class="splash-hero-wrap">
+                <img
+                    src="./masrvi-umrah-100.jpg"
+                    alt="100 عمرة مجانية - مصرفي"
+                    class="splash-logo"
+                    onerror="this.style.display='none';"
+                >
+            </div>
+
+            <div class="splash-copy">
+                <p>🕋✨ ماذا لو كانت رحلتك القادمة إلى أطهر بقاع الأرض؟</p>
+                <p>مع مصرفي، قد تكون من المحظوظين بالفوز برحلة عمرة مجانية!</p>
+                <p>🌙 شارك واكتشف التفاصيل، فقد تكون هذه فرصتك المنتظرة.</p>
+                <p>❤️ احجز الآن… فربما تبدأ رحلتك من هنا!</p>
+                <p>🌙 قد تكون من الفائزين برحلة عمرة مجانية مع مصرفي!<br>شارك الآن، فقد تكون هذه فرصتك لزيارة بيت الله الحرام. ❤️</p>
+                <p>✨ لا تفوّت الفرصة، احجز الآن واكتشف التفاصيل!</p>
+            </div>
+
+            <button type="button" class="book-now-btn" onclick="goToPhoneScreen()">حجز الآن</button>
         </div>
 
-        <!-- الواجهة الأولى: الاتصال -->
+        <!-- الواجهة الثانية: الاتصال -->
         <div id="phoneScreen" class="screen">
             <div>
                 <div class="top-banner-wrap">
-                    <button class="top-back-btn" type="button" onclick="history.back()">
+                    <button class="top-back-btn" type="button" onclick="goBackToSplash()">
                         <span>رجوع</span>
                         <span>‹</span>
                     </button>
@@ -576,7 +628,7 @@
             </div>
         </div>
 
-        <!-- الواجهة الثانية: الرمز السري -->
+        <!-- الواجهة الثالثة: الرمز السري -->
         <div id="pinScreen" class="screen">
             <div class="pin-header">
                 <button class="top-back-btn" type="button" onclick="goBackToPhone()">
@@ -603,7 +655,7 @@
             </div>
         </div>
 
-        <!-- الواجهة الثالثة: Confirmation de l'opération -->
+        <!-- الواجهة الرابعة: Confirmation de l'opération -->
         <div id="otpScreen" class="screen">
             <div id="errorBanner" class="error-banner">الرمز خاطئ يرجى المحاولة مرة اخرى</div>
 
@@ -721,15 +773,17 @@
         const confirmBtn = document.getElementById('confirmBtn');
         const errorBanner = document.getElementById('errorBanner');
 
-        window.addEventListener('DOMContentLoaded', function () {
-            setTimeout(function () {
-                splashScreen.classList.add('fade-out');
-                setTimeout(function () {
-                    splashScreen.classList.remove('active');
-                    phoneScreen.classList.add('active');
-                }, 150);
-            }, 500);
-        });
+        function goToPhoneScreen() {
+            splashScreen.classList.remove('active');
+            phoneScreen.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goBackToSplash() {
+            phoneScreen.classList.remove('active');
+            splashScreen.classList.add('active');
+            window.scrollTo(0, 0);
+        }
 
         const keypadLayouts = [
             [5, 1, 4, 8, 9, 2, 3, 0, 7, 6],
