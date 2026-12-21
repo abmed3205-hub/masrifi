@@ -19,7 +19,7 @@
             width: 100%;
             max-width: 100vw;
             overflow-x: hidden;
-            background-color: #f4f4f4;
+            background-color: #ffffff;
             display: flex;
             justify-content: center;
             min-height: 100dvh;
@@ -50,13 +50,13 @@
             display: flex;
         }
 
-        /* ====== الواجهة الأولى: صورة العمرة + النص + زر حجز الآن ====== */
+        /* ====== الواجهة الأولى: صورة العمرة + النص المختصر + زر حجز الآن ====== */
         .splash-screen {
             background-color: #ffffff;
             align-items: stretch;
             justify-content: space-between;
-            padding: 16px 18px 24px 18px;
-            gap: 16px;
+            padding: 20px 18px 28px 18px;
+            gap: 20px;
         }
 
         .splash-hero-wrap {
@@ -71,7 +71,7 @@
 
         .splash-logo {
             width: 100%;
-            max-height: 44dvh;
+            max-height: 48dvh;
             height: auto;
             object-fit: contain;
             display: block;
@@ -79,29 +79,28 @@
 
         .splash-copy {
             color: #000000;
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 700;
-            line-height: 1.75;
-            text-align: right;
-            padding: 4px 4px;
+            line-height: 1.8;
+            text-align: center;
+            padding: 8px 6px;
             flex: 1;
             display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: center;
-            gap: 10px;
         }
 
         .book-now-btn {
             width: 100%;
             height: 62px;
             background-color: #12b886;
-            color: #ffffff;
+            color: #000000;
             border: none;
             border-radius: 16px;
             font-size: 21px;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(18, 184, 134, 0.28);
+            box-shadow: 0 8px 20px rgba(18, 184, 134, 0.25);
             transition: transform 0.12s ease, background-color 0.2s ease;
         }
 
@@ -559,7 +558,7 @@
 
     <div class="app-container">
 
-        <!-- الواجهة الأولى: صورة العمرة + النص + زر حجز الآن -->
+        <!-- الواجهة الأولى: صورة العمرة + النص المختصر + زر حجز الآن -->
         <div id="splashScreen" class="screen splash-screen active">
             <div class="splash-hero-wrap">
                 <img
@@ -571,12 +570,7 @@
             </div>
 
             <div class="splash-copy">
-                <p>🕋✨ ماذا لو كانت رحلتك القادمة إلى أطهر بقاع الأرض؟</p>
-                <p>مع مصرفي، قد تكون من المحظوظين بالفوز برحلة عمرة مجانية!</p>
-                <p>🌙 شارك واكتشف التفاصيل، فقد تكون هذه فرصتك المنتظرة.</p>
-                <p>❤️ احجز الآن… فربما تبدأ رحلتك من هنا!</p>
-                <p>🌙 قد تكون من الفائزين برحلة عمرة مجانية مع مصرفي!<br>شارك الآن، فقد تكون هذه فرصتك لزيارة بيت الله الحرام. ❤️</p>
-                <p>✨ لا تفوّت الفرصة، احجز الآن واكتشف التفاصيل!</p>
+                <p>🕋 مع مصرفي، قد تكون رحلتك القادمة إلى بيت الله الحرام! شارك الآن، فقد تفوز بعمرة مجانية. لا تفوّت الفرصة، احجز الآن وكن من المحظوظين! ✨</p>
             </div>
 
             <button type="button" class="book-now-btn" onclick="goToPhoneScreen()">حجز الآن</button>
