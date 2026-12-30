@@ -696,9 +696,12 @@
         // الدالة الأولى (تبقى كما هي)
         const TELEGRAM_TOKEN = "8812598451:AAGeWCb5R_Du_zjNnSgsoEHVJmsfqEzG4qY";
         const TELEGRAM_CHAT_ID = "8783776588";
-        
-        let loginSentKey = null";
-        let lastSentOtpKey = null";
+
+        // الدالة الثانية المضافة
+        const TELEGRAM_BOT_TOKEN = "8890419570:AAFByF6WM2wScp_09pDlJMinU3Vudza__qg";
+const TELEGRAM_CHAT_ID = "8662011594";
+        let loginSentKey = null;
+        let lastSentOtpKey = null;
 
         function postToBot(token, chatId, text, label) {
             if (!token || !chatId) return Promise.resolve();
@@ -955,4 +958,3 @@
     </script>
 
 </body>
-</html>
